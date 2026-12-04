@@ -1,11 +1,23 @@
 # robot-recon
 
+[![Python](https://img.shields.io/badge/Python-3.11+-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
 一个**安全优先、可仿真运行**的机器人控制重建骨架。
 
 > 原始源码没有被任何服务器日志保留下来。本项目不是原项目的逐行复原，而是根据
 > [`recovery/机器人项目_重建规格书.md`](recovery/机器人项目_重建规格书.md) 的
 > 架构线索完成的**架构级等价重建**。硬件型号、通信协议和业务动作仍属于
 > 待确认项（G1–G6），见 [`docs/OPEN_QUESTIONS.md`](docs/OPEN_QUESTIONS.md)。
+
+## 文档导航
+
+| 文档 | 说明 |
+|------|------|
+| [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | 分层架构说明与证据边界 |
+| [`docs/PROTOCOL.md`](docs/PROTOCOL.md) | 串口占位协议帧格式与 CRC-16 校验规范 |
+| [`docs/OPEN_QUESTIONS.md`](docs/OPEN_QUESTIONS.md) | 真机接入前必须确认的硬件与安全问题清单（G1–G6） |
+| [`recovery/README.md`](recovery/README.md) | 恢复调查材料目录说明 |
 
 ## 当前可交付
 
