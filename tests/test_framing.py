@@ -44,3 +44,25 @@ def test_oversized_payload_is_rejected_on_encode() -> None:
 def test_empty_payload() -> None:
     decoder = FrameDecoder()
     assert decoder.feed(encode_frame(b"")) == [b""]
+
+def test_max_payload_round_trip() -> None:
+    payload = bytes(range(255))
+    decoder = FrameDecoder()
+    assert decoder.feed(encode_frame(payload)) == [payload]
+
+
+def test_split_start_marker_across_feeds() -> None:
+    frame = encode_frame(b"split")
+    decoder = FrameDecoder()
+    # A trailing 0xAA may be half of the start marker, so it is kept
+    # rather than counted as discarded noise.
+    assert decoder.feed(frame[:1]) == []
+    assert decoder.stats.discarded_bytes == 0
+    assert decoder.feed(frame[1:]) == [b"split"]
+
+
+def test_reset_drops_partial_frame() -> None:
+    decoder = FrameDecoder()
+    assert decoder.feed(encode_frame(b"partial")[:4]) == []
+    decoder.reset()
+    assert decoder.feed(encode_frame(b"fresh")) == [b"fresh"]
